@@ -104,4 +104,19 @@ input.invalido { border-color: var(--erro); }
     display: flex; justify-content: space-around; align-items: center;
     padding: .5rem; background: var(--tinta);
 }
-.contato { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var (--linha); color: var(--cinza); text-align: center; }
+.menu-inferior button {
+    background: none; border: 0; color: var(--branco); font-size: 1.6rem;
+    min-width: 48px; min-height: 48px; cursor: pointer; border-radius: 50%;
+}
+.menu-inferior button.ativo { color: var(--ambar); }
+.menu-inferior .btn-mais { background: var(--ambar); color: var(--tinta); for-weight: 800; }
+
+/* ==== 8. MODAL ==== */
+.fundo-modal {
+    position: fixed; inset: 0; background: rgba(20, 32, 43, .65);
+    display: grid; place-items: center; padding: 1rem; z-index: 10;
+}
+.modal {
+    width: 100%; max-width: 440px; max-height: 80dvh; overflow-y: auto;
+    background: var(--papel); border-radius: 1.25rem; padding: 1.25rem;
+}
