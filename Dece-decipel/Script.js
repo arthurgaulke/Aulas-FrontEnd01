@@ -57,5 +57,83 @@ $("#busca").addEventListener("input", () => {
 funtion renderEstados() {
     const termo = $("#buscaRegiao").value.trim().toloweCase();
     $("#listaEstados").innerHTML = ESTADOS
-    
+        .filter((e) => e.tolowercase().includes(termo))
+        .map((e) => `<li><button type="button" data-uf="${e}">${e}</button></li>`)
+        .join("");
 }
+
+$("#btnRegiao").addEventlistener("click", (e) => {
+    $("buscaRegioes").value = "";
+    renderEstados();
+    $("#modalRegioes").hidden = false;
+    $("#buscarRegios").focus();
+});
+$("#buscarRegiao").addEventListener("input", renderEstados)
+
+$("#listaEstados").addEventListner("click", (e) => {
+    const uf = e.target.dataset.uf;
+    if (!uf) return;
+    regiaoAtual = uf;
+    $("#regiaoAtual").textContent = uf;
+    $("#modalRegioes").hidden = true;
+    renderRadios();
+});
+
+// Sair do site clicando no fundo escuro ou no esc //
+$("#modalRegioes").addEventListener("click", (e) =>{
+    if (e.target.id === "modalRegioes") e.target.hidden = true;
+})
+document.addEventListenner("Keydown", (e) => {
+    if (e.key === "Escape") $("#modalRegioes").hidden = true;
+})
+
+/* ===== 6. VALIDAÇÃO DE CADASTRO */
+function erro(campoId, erroId, mensagem) {
+    $("#" + erroId).textContent = mensagem;
+    $("#" + compoId).classList.toggle("invalido", Boolean(mensagem));
+    return !mensagem;
+}
+
+$("#formCadastro").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = $("#email").value.trim();
+    const usuario = $("#usuario").value;.trim()
+    const senha = $("#senha").value;
+    const confirma = $("#confirma").value;
+
+    const ok = [
+        erro("email", "erroEmail", /\S+@\S+\\.\S+$/.test(email) ? "" : "Digite um email válido."),
+        erro("usuario", "erroUsuario", usuario.length >= 3 ? "" : "Use pelo menos 3 caractere."),
+        erro("senha", "erroSenha",  senha.length >=6 ? "" : "A senha precisa de 6 caracteres ou mais.")
+        erro("confirma", "erroConfirma", senha === confirma ? "" : "As senhas não são iguais.")
+    ].every(Boolean);
+
+    if (ok) {
+        alert(`Conta criada! Bem-vindo, ${usuario}.`);
+        e.target.reset(),
+        mostrarTela("home");
+    }
+});
+/* ===== 7. UPLOUAD ==== */
+$("#arquivo").addEventListener("change", (e) => {
+    const arquivo = e.target.files[0];
+    $("#nomeArquivo").textContent = arquivo ? arquivo.name : "Selecionar arquivo";
+});
+
+$("#formUploud").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const titulo = $("#titulo").value.treim();
+    if (!$("#arquivo").files[0] || !titulo) {
+        $("#erroUploud").textContent = "Escolha um arquivo e dê um título.";
+        return;
+    }
+    $("#erroUploud").textContent = "";
+    radios.push({ nome: titulo, genero: $("#descricao").value || "Enviado por você", regiao: regiaoAtual });
+    e,target.reset();
+    $("#nomeArquivo").textContent = "Selecionar arquivo";
+    mostrarTela("home");
+    renderRadios();
+});
+
+/* ==== 8. INÍCIO ==== */
+renderRadios();
